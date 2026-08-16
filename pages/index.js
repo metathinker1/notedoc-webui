@@ -2,9 +2,6 @@ import { useState, useEffect } from 'react';
 import fs from 'fs';
 import path from 'path';
 
-const HOUR_OPTIONS = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, '0'));
-const MINUTE_OPTIONS = ['00', '15', '30', '45'];
-
 export async function getStaticProps() {
   const templatesDir = path.join(process.cwd(), 'resources', 'templates');
   const noteTemplate = fs.readFileSync(path.join(templatesDir, 'add-note-template-1.txt'), 'utf-8');
@@ -227,27 +224,33 @@ export default function NoteForm({ noteTemplate, slackNoteTemplate, slackChannel
                   className="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
                   required
                 />
-                <select
+                <input
+                  type="text"
                   aria-label="Hour"
+                  inputMode="numeric"
+                  pattern="([01][0-9]|2[0-3])"
+                  maxLength={2}
+                  placeholder="HH"
+                  title="Hour in 24-hour (military) time, 00-23"
                   value={hourPart}
                   onChange={(e) => setDateTime(`${datePart}T${e.target.value}:${minutePart}`)}
-                  className="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                >
-                  {HOUR_OPTIONS.map((h) => (
-                    <option key={h} value={h}>{h}</option>
-                  ))}
-                </select>
+                  className="w-16 px-3 py-2 border border-gray-300 rounded-md shadow-sm text-center focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  required
+                />
                 <span className="text-gray-500">:</span>
-                <select
+                <input
+                  type="text"
                   aria-label="Minute"
+                  inputMode="numeric"
+                  pattern="[0-5][0-9]"
+                  maxLength={2}
+                  placeholder="MM"
+                  title="Minute, 00-59"
                   value={minutePart}
                   onChange={(e) => setDateTime(`${datePart}T${hourPart}:${e.target.value}`)}
-                  className="px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                >
-                  {MINUTE_OPTIONS.map((m) => (
-                    <option key={m} value={m}>{m}</option>
-                  ))}
-                </select>
+                  className="w-16 px-3 py-2 border border-gray-300 rounded-md shadow-sm text-center focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  required
+                />
               </div>
             </div>
 
